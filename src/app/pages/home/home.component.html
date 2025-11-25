@@ -1,0 +1,85 @@
+<div class="min-h-screen p-6" style="background-color: var(--bg); color: var(--neutral);">
+
+  <!-- Header -->
+  <header class="rounded-xl p-4 flex justify-between items-center mb-6 shadow"
+          style="background-color: var(--primary); color: white;">
+    <h1 class="text-2xl font-bold tracking-wide">Vivot</h1>
+
+    <div class="flex gap-2">
+      <button (click)="applyMood('mood-high')"
+              class="px-3 py-1 rounded text-sm"
+              style="background: var(--secondary); color: var(--neutral);">
+        High
+      </button>
+
+      <button (click)="applyMood('mood-medium')"
+              class="px-3 py-1 rounded text-sm"
+              style="background: var(--secondary); color: var(--neutral);">
+        Medium
+      </button>
+
+      <button (click)="applyMood('mood-low')"
+              class="px-3 py-1 rounded text-sm"
+              style="background: var(--secondary); color: var(--neutral);">
+        Low
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Grid -->
+  <main class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <!-- Itinerary Section -->
+    <section class="col-span-2 rounded-xl p-6 shadow-lg"
+             style="background-color: white; color: var(--neutral);">
+      <h2 class="text-xl font-semibold mb-3">Today's Itinerary</h2>
+      <p class="text-sm opacity-90 mb-4">
+        Adaptive plan — changes automatically based on group mood.
+      </p>
+
+      <ul class="space-y-3">
+        <li *ngFor="let item of itinerary"
+            class="p-3 rounded-lg border border-gray-200 flex justify-between items-center">
+          <span class="font-medium">{{ item }}</span>
+          <span class="text-xs opacity-70">~ Estimated</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="rounded-xl p-6 shadow-lg"
+           style="background-color: white; color: var(--neutral);">
+      <h3 class="text-lg font-semibold">Group Energy</h3>
+      <p class="text-sm opacity-80 mb-3">Live mood reflection</p>
+
+      <div>
+        <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+          <div class="h-full"
+               [style.width.%]="energyPercent"
+               style="background-color: var(--primary); transition: width 0.3s;">
+          </div>
+        </div>
+        <p class="text-sm opacity-70 mt-2">
+          {{ energyPercent }}% energy
+        </p>
+      </div>
+
+      <div class="mt-6">
+        <h4 class="font-medium">Weather Snapshot</h4>
+        <p class="text-sm opacity-80">Clear · 24°C (mock)</p>
+      </div>
+
+      <div class="mt-6">
+        <h4 class="font-medium">Need Assistance?</h4>
+        <p class="text-sm opacity-80 mb-2">
+          Someone not feeling well? Generate a recovery plan.
+        </p>
+        <button class="px-4 py-2 rounded text-sm shadow"
+                style="background-color: var(--secondary); color: var(--neutral);">
+          I Need Help
+        </button>
+      </div>
+    </aside>
+
+  </main>
+</div>
